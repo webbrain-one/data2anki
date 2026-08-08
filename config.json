@@ -22,7 +22,9 @@
             },
             "selectors": {
                 "startQuestionSelectors": ["#QUESTION#"],
-                "startAnswerSelectors": ["#ANSWER#"]
+                "startAnswerSelectors": ["#ANSWER#"],
+                "excludeStartSelectors": ["#EXCLUDE_START#"],
+                "excludeEndSelectors": ["#EXCLUDE_END#"]
             },
             "pathToFile": "/Users/anatoly/Developer/projects assets/markdown-files/javascript-test.md"
         }

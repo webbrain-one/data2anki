@@ -54,6 +54,26 @@ function _getRawNotesFromMarkdownFile(filename) {
         return answerStarts;
     }
 
+    function checkIfExcludeStarts(line) {
+        let excludeStarts = false;
+        (config.modules.markdown.selectors.excludeStartSelectors || []).forEach(selector => {
+            if(line.trim() === selector){
+                excludeStarts = true;
+            }
+        });
+        return excludeStarts;
+    }
+
+    function checkIfExcludeEnds(line) {
+        let excludeEnds = false;
+        (config.modules.markdown.selectors.excludeEndSelectors || []).forEach(selector => {
+            if(line.trim() === selector){
+                excludeEnds = true;
+            }
+        });
+        return excludeEnds;
+    }
+
     return new Promise((resolve, reject) => {
         try {
             let note;
@@ -67,8 +87,19 @@ function _getRawNotesFromMarkdownFile(filename) {
             });
 
             let parsingQuestion = false;
+            let isExcluded = false;
             rl.on('line', (line) => {
                 console.log(line);
+                if(checkIfExcludeStarts(line)){
+                    isExcluded = true;
+                    return;
+                }
+                if(checkIfExcludeEnds(line)){
+                    isExcluded = false;
+                    return;
+                }
+                if(isExcluded) return;
+
                 if(checkIfQuestionStarts(line)){ //add previous card if exists and create a new one
                     parsingQuestion = true;
                     if(note){
